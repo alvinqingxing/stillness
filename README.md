@@ -1,5 +1,7 @@
 # Stillness — Meditation Timer PWA
 
+**Live app:** https://mindfulnesstimer.org
+
 A serene, mobile-first Progressive Web App for meditation built with zero-dependency vanilla HTML, CSS, and JavaScript. Designed in a low-glare dark mode to avoid disturbing dimly lit meditation sessions.
 
 ## Features
@@ -53,7 +55,7 @@ Then open `http://localhost:4173` in your browser.
 
 ## Installing on Mobile
 
-Deploy the static files to any HTTPS host (e.g., GitHub Pages, Cloudflare Pages, Netlify, or Vercel), then:
+Visit https://mindfulnesstimer.org on your phone (or deploy to your own HTTPS static host), then:
 
 - **iOS (Safari)**: Tap the **Share** button → **Add to Home Screen**.
 - **Android (Chrome)**: Tap the browser menu → **Install app** / **Add to Home screen**.
