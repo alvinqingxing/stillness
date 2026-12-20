@@ -1,7 +1,6 @@
-const CACHE_NAME = 'stillness-v2';
+const CACHE_NAME = 'stillness-v3';
 const CORE_ASSETS = [
   './',
-  './index.html',
   './styles.css',
   './audio.js',
   './app.js',
@@ -43,24 +42,41 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request)
+  // Handle page navigations safely (including legacy /index.html PWA launches)
+  // without ever returning a redirected response from cache.
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch('./')
         .then((response) => {
-          if (!response || response.status !== 200 || response.type !== 'basic') {
-            return response;
+          if (response && response.status === 200 && response.type === 'basic' && !response.redirected) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./', copy));
           }
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(() => {
-          if (request.mode === 'navigate') {
-            return caches.match('./index.html');
+        .catch(() =>
+          caches.match('./').then((cached) =>
+            cached && !cached.redirected
+              ? cached
+              : new Response('', { status: 503, statusText: 'Offline' })
+          )
+        )
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached && !cached.redirected) return cached;
+      return fetch(request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic' && !response.redirected) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
-          return new Response('', { status: 503, statusText: 'Offline' });
-        });
+          return response;
+        })
+        .catch(() => new Response('', { status: 503, statusText: 'Offline' }));
     })
   );
 });
