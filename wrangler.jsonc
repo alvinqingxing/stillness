@@ -1,0 +1,19 @@
+{
+  "name": "stillness",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./"
+  },
+  "routes": [
+    {
+      "pattern": "mindfulnesstimer.org",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

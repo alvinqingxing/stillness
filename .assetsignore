@@ -1,0 +1,9 @@
+# Exclude repo metadata and config from deployed static assets
+.git
+.gitignore
+.assetsignore
+.wrangler
+.DS_Store
+node_modules
+wrangler.jsonc
+README.md
