@@ -29,7 +29,10 @@
     volumeValue: document.getElementById('volume-value'),
     startChimeToggle: document.getElementById('start-chime-toggle'),
     primaryBtn: document.getElementById('primary-btn'),
-    resetBtn: document.getElementById('reset-btn')
+    resetBtn: document.getElementById('reset-btn'),
+    installBtn: document.getElementById('install-btn'),
+    iosInstallDialog: document.getElementById('ios-install-dialog'),
+    iosInstallClose: document.getElementById('ios-install-close')
   };
 
   const state = {
@@ -532,6 +535,77 @@
     });
   }
 
+  function setupInstallPrompt() {
+    if (!els.installBtn) return;
+
+    const standaloneQuery = window.matchMedia('(display-mode: standalone)');
+    const isStandalone = () => standaloneQuery.matches || window.navigator.standalone === true;
+    const isIos = () =>
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    let deferredPrompt = null;
+
+    const updateInstallVisibility = () => {
+      if (isStandalone()) {
+        els.installBtn.hidden = true;
+        return;
+      }
+      els.installBtn.hidden = !(deferredPrompt || isIos());
+    };
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      updateInstallVisibility();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      els.installBtn.hidden = true;
+    });
+
+    if (typeof standaloneQuery.addEventListener === 'function') {
+      standaloneQuery.addEventListener('change', updateInstallVisibility);
+    }
+
+    els.installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        const promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          await promptEvent.prompt();
+          const { outcome } = await promptEvent.userChoice;
+          if (outcome === 'accepted') {
+            els.installBtn.hidden = true;
+          } else {
+            updateInstallVisibility();
+          }
+        } catch {
+          updateInstallVisibility();
+        }
+        return;
+      }
+
+      if (isIos() && els.iosInstallDialog && typeof els.iosInstallDialog.showModal === 'function') {
+        els.iosInstallDialog.showModal();
+      }
+    });
+
+    if (els.iosInstallClose && els.iosInstallDialog) {
+      els.iosInstallClose.addEventListener('click', () => {
+        els.iosInstallDialog.close();
+      });
+      els.iosInstallDialog.addEventListener('click', (event) => {
+        if (event.target === els.iosInstallDialog) {
+          els.iosInstallDialog.close();
+        }
+      });
+    }
+
+    updateInstallVisibility();
+  }
+
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -549,6 +623,7 @@
     syncDurationUI();
     syncPhaseUI();
     bindEvents();
+    setupInstallPrompt();
     registerServiceWorker();
   }
 

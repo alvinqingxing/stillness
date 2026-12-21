@@ -23,6 +23,13 @@
   <main id="app" class="app" data-state="idle">
     <header class="app-header">
       <h1 class="app-title">Stillness</h1>
+      <button type="button" id="install-btn" class="install-btn" aria-label="Install Stillness app" hidden>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 3.25V12.25M10 12.25L6.5 8.75M10 12.25L13.5 8.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4.25 14.25V15.25C4.25 16.08 4.92 16.75 5.75 16.75H14.25C15.08 16.75 15.75 16.08 15.75 15.25V14.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span>Install</span>
+      </button>
     </header>
 
     <section class="timer-stage" aria-label="Meditation countdown">
@@ -150,6 +157,25 @@
       <button type="button" id="primary-btn" class="btn btn-primary">Start</button>
     </section>
   </main>
+
+  <dialog id="ios-install-dialog" class="install-dialog" aria-labelledby="ios-install-title" closedby="any">
+    <div class="install-dialog-body">
+      <h2 id="ios-install-title" class="install-dialog-title">Install Stillness</h2>
+      <p class="install-dialog-intro">Add Stillness to your home screen for full-screen, offline sessions:</p>
+      <ol class="install-steps">
+        <li>
+          <span>Tap the <strong>Share</strong> icon</span>
+          <svg class="inline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 12.5V3.5M10 3.5L6.75 6.75M10 3.5L13.25 6.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4.5 9.5V15.25C4.5 16.08 5.17 16.75 6 16.75H14C14.83 16.75 15.5 16.08 15.5 15.25V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>in your browser toolbar.</span>
+        </li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+      </ol>
+      <button type="button" id="ios-install-close" class="btn btn-secondary install-dialog-close">Got it</button>
+    </div>
+  </dialog>
 
   <script src="audio.js" defer></script>
   <script src="app.js" defer></script>
