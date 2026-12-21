@@ -1,12 +1,11 @@
 :root {
   color-scheme: dark;
 
-  --bg-base: #090C11;
-  --bg-glow: #121826;
-  --surface: #121721;
-  --surface-elevated: #19202E;
-  --surface-active: #212A3C;
-  --border: rgba(255, 255, 255, 0.07);
+  --bg-base: #000000;
+  --surface: #0A0B0E;
+  --surface-elevated: #12141A;
+  --surface-active: #1A1D26;
+  --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(212, 165, 116, 0.35);
 
   --text-primary: #E6E8EE;
@@ -54,8 +53,7 @@ body {
 }
 
 body {
-  background: radial-gradient(circle at 50% 12%, var(--bg-glow) 0%, var(--bg-base) 65%);
-  background-attachment: fixed;
+  background: var(--bg-base);
   display: flex;
   justify-content: center;
 }
@@ -107,7 +105,7 @@ select {
 }
 
 .app[data-state="running"] .app-header {
-  opacity: 0.35;
+  opacity: 0.22;
 }
 
 /* Timer Stage & Circular Progress Ring */
@@ -153,7 +151,7 @@ select {
 }
 
 .app[data-state="running"] .ring-halo {
-  opacity: 0.14;
+  opacity: 0.06;
   animation: breathe-halo 8s ease-in-out infinite;
 }
 
@@ -182,8 +180,12 @@ select {
   opacity: 0.85;
 }
 
+.app[data-state="running"] .ring-progress {
+  opacity: 0.6;
+}
+
 .app[data-state="paused"] .ring-progress {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 .timer-readout {
@@ -209,7 +211,7 @@ select {
 }
 
 .app[data-state="running"] .timer-digits {
-  color: #DFE3EC;
+  color: rgba(230, 232, 238, 0.72);
 }
 
 .app[data-state="paused"] .timer-digits {
@@ -715,40 +717,42 @@ select {
   background: var(--accent-bright);
 }
 
-/* Soften buttons during active meditation to keep display calm */
+/* Keep buttons jet black with a clear outline during active meditation */
 .app[data-state="running"] .btn-primary {
-  background: var(--surface-elevated);
-  border-color: var(--border);
-  color: var(--text-primary);
+  background: #000000;
+  border: 1.5px solid rgba(230, 232, 238, 0.34);
+  color: rgba(230, 232, 238, 0.82);
   box-shadow: none;
 }
 
 .app[data-state="running"] .btn-primary:hover {
-  background: var(--surface-active);
+  background: #000000;
+  border-color: rgba(230, 232, 238, 0.55);
 }
 
 .btn-secondary {
   flex: 0 0 auto;
   min-width: 108px;
   padding: 0 1.25rem;
-  background: transparent;
-  border-color: var(--border);
+  background: #000000;
+  border-color: rgba(255, 255, 255, 0.18);
   color: var(--text-secondary);
 }
 
 .btn-secondary:hover {
-  background: var(--surface-elevated);
+  background: #000000;
+  border-color: rgba(255, 255, 255, 0.34);
   color: var(--text-primary);
 }
 
 /* Animations */
 @keyframes breathe-halo {
   0%, 100% {
-    opacity: 0.09;
+    opacity: 0.03;
     transform: scale(0.985);
   }
   50% {
-    opacity: 0.2;
+    opacity: 0.08;
     transform: scale(1.02);
   }
 }

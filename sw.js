@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stillness-v3';
+const CACHE_NAME = 'stillness-v4';
 const CORE_ASSETS = [
   './',
   './styles.css',
@@ -44,7 +44,7 @@ self.addEventListener('fetch', (event) => {
 
   // Handle page navigations safely (including legacy /index.html PWA launches)
   // without ever returning a redirected response from cache.
-  if (request.mode === 'navigate') {
+  if (request.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) {
     event.respondWith(
       fetch('./')
         .then((response) => {
