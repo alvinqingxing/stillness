@@ -59,3 +59,7 @@ Visit https://mindfulnesstimer.org on your phone (or deploy to your own HTTPS st
 
 - **iOS (Safari)**: Tap the **Share** button → **Add to Home Screen**.
 - **Android (Chrome)**: Tap the browser menu → **Install app** / **Add to Home screen**.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
