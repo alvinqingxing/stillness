@@ -783,6 +783,37 @@ select {
   color: var(--text-primary);
 }
 
+/* Footer */
+.app-footer {
+  text-align: center;
+  margin-top: -0.25rem;
+  transition: opacity var(--transition-calm);
+}
+
+.footer-credit {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.footer-credit a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: color var(--transition-fast);
+}
+
+.footer-credit a:hover {
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.app[data-state="running"] .app-footer {
+  opacity: 0.22;
+}
+
 /* iOS Install Hint Dialog */
 .install-dialog {
   width: min(calc(100vw - 2rem), 360px);

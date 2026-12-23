@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stillness-v5';
+const CACHE_NAME = 'stillness-v6';
 const CORE_ASSETS = [
   './',
   './styles.css',
